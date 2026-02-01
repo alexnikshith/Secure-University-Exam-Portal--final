@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty – Student Results</title>
+    <style>
+        body {
+            background: #0f2027;
+            color: white;
+            font-family: Arial;
+            padding: 40px;
+        }
+        h1 {
+            color: #4dd0e1;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            background: #203a43;
+        }
+        th, td {
+            padding: 14px;
+            border: 1px solid #2c5364;
+            text-align: center;
+        }
+        th {
+            background: #2c5364;
+        }
+        tr:hover {
+            background: #29434e;
+        }
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+            background: #2c5364;
+            padding: 10px 16px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📊 Student Exam Results</h1>
+<p>Read-only consolidated results (Faculty view)</p>
+
+<table>
+    <tr>
+        <th>Student Name</th>
+        <th>Email</th>
+        <th>Score</th>
+        <th>Total</th>
+        <th>Percentage</th>
+    </tr>
+
+    {% for r in records %}
+    <tr>
+        <td>{{ r[0] }}</td>
+        <td>{{ r[1] }}</td>
+        <td>{{ r[2] }}</td>
+        <td>{{ r[3] }}</td>
+        <td>{{ r[4] }}%</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/dashboard" class="back">⬅ Back to Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Exam | Secure Exam Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: #1a1a2e;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #4facfe;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .input-group input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: rgba(79, 172, 254, 0.6);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(79, 172, 254, 0.1);
+        }
+
+        .question-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            font-size: 18px;
+            font-weight: 600;
+            color: #4facfe;
+        }
+
+        .remove-btn {
+            background: rgba(255, 59, 48, 0.2);
+            color: #ff3b30;
+            border: 1px solid rgba(255, 59, 48, 0.3);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: rgba(255, 59, 48, 0.3);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .option-input {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option-input input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .option-input input[type="text"] {
+            flex: 1;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 14px;
+            background: rgba(79, 172, 254, 0.2);
+            border: 2px dashed rgba(79, 172, 254, 0.5);
+            border-radius: 10px;
+            color: #4facfe;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .add-btn:hover {
+            background: rgba(79, 172, 254, 0.3);
+            border-color: #4facfe;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(79, 172, 254, 0.5);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #4facfe;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #00f2fe;
+        }
+
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-card {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <a href="/teacher_dashboard" class="back-link">← Back to Dashboard</a>
+
+        <div class="header">
+            <h1>Create New Exam</h1>
+            <p>Design your exam with custom questions and answers</p>
+        </div>
+
+        <form id="examForm" method="post">
+            <div class="form-card">
+                <div class="input-group">
+                    <label>Exam Name *</label>
+                    <input type="text" id="exam_name" name="exam_name" placeholder="e.g., Python Programming Final"
+                        required>
+                </div>
+            </div>
+
+            <div id="questionsContainer">
+                <!-- Questions will be added dynamically -->
+            </div>
+
+            <button type="button" class="add-btn" onclick="addQuestion()">+ Add Question</button>
+
+            <input type="hidden" name="questions_data" id="questions_data">
+            <button type="submit" class="submit-btn">Create Exam</button>
+        </form>
+    </div>
+
+    <script>
+        let questionCount = 0;
+
+        function addQuestion() {
+            questionCount++;
+            const container = document.getElementById('questionsContainer');
+
+            const questionCard = document.createElement('div');
+            questionCard.className = 'question-card';
+            questionCard.id = `question-${questionCount}`;
+
+            questionCard.innerHTML = `
+        <div class="question-header">
+            <span class="question-number">Question ${questionCount}</span>
+            <button type="button" class="remove-btn" onclick="removeQuestion(${questionCount})">Remove</button>
+        </div>
+        
+        <div class="input-group">
+            <label>Question Text *</label>
+            <input type="text" class="question-text" placeholder="Enter your question" required>
+        </div>
+
+        <div class="input-group">
+            <label>Answer Options * (Select the correct answer)</label>
+            <div class="options-grid">
+                <div class="option-input">
+                    <input type="radio" name="correct-${questionCount}" value="0" required>
+                    <input type="text" class="option-text" placeholder="Option 1" required>
+                </div>
+                <div class="option-input">
+                    <input type="radio" name="correct-${questionCount}" value="1">
+                    <input type="text" class="option-text" placeholder="Option 2" required>
+                </div>
+                <div class="option-input">
+                    <input type="radio" name="correct-${questionCount}" value="2">
+                    <input type="text" class="option-text" placeholder="Option 3" required>
+                </div>
+                <div class="option-input">
+                    <input type="radio" name="correct-${questionCount}" value="3">
+                    <input type="text" class="option-text" placeholder="Option 4 (optional)">
+                </div>
+            </div>
+        </div>
+    `;
+
+            container.appendChild(questionCard);
+        }
+
+        function removeQuestion(id) {
+            const card = document.getElementById(`question-${id}`);
+            card.remove();
+        }
+
+        // Collect all questions and submit
+        document.getElementById('examForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const examName = document.getElementById('exam_name').value.trim();
+            if (!examName) {
+                alert('Please enter an exam name');
+                return;
+            }
+
+            const questionCards = document.querySelectorAll('.question-card');
+            if (questionCards.length === 0) {
+                alert('Please add at least one question');
+                return;
+            }
+
+            const questionsData = [];
+
+            questionCards.forEach((card, index) => {
+                const questionText = card.querySelector('.question-text').value.trim();
+                const optionTexts = Array.from(card.querySelectorAll('.option-text'));
+                const correctRadio = card.querySelector('input[type="radio"]:checked');
+
+                if (!questionText) {
+                    alert(`Question ${index + 1} text is required`);
+                    return;
+                }
+
+                if (!correctRadio) {
+                    alert(`Please select the correct answer for Question ${index + 1}`);
+                    return;
+                }
+
+                const options = optionTexts.map(opt => opt.value.trim()).filter(opt => opt !== '');
+
+                if (options.length < 3) {
+                    alert(`Question ${index + 1} must have at least 3 options`);
+                    return;
+                }
+
+                const correctIndex = parseInt(correctRadio.value);
+                const correctAnswer = options[correctIndex];
+
+                questionsData.push({
+                    question: questionText,
+                    options: options,
+                    correct: correctAnswer
+                });
+            });
+
+            if (questionsData.length !== questionCards.length) {
+                return; // Validation failed
+            }
+
+            // Set the JSON data in hidden field
+            document.getElementById('questions_data').value = JSON.stringify(questionsData);
+
+            // Submit the form
+            this.submit();
+        });
+
+        // Add first question by default
+        addQuestion();
+    </script>
+
+</body>
+
+</html>

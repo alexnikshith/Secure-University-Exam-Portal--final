@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification | Secure Exam Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.85)),
+                url("/static/images/cyber.png");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Subtle overlay effect */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(56, 239, 125, 0.05), transparent 70%);
+            pointer-events: none;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0) scale(1);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(-30px) scale(1.05);
+            }
+        }
+
+        .otp-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .otp-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: slideIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .otp-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 56px;
+            margin-bottom: 15px;
+            display: block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .otp-header h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .otp-header p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.5;
+        }
+
+        .otp-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .otp-inputs input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .otp-inputs input:focus {
+            border-color: rgba(56, 239, 125, 0.6);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 0 3px rgba(56, 239, 125, 0.1);
+            transform: scale(1.05);
+        }
+
+        .verify-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 20px rgba(56, 239, 125, 0.3);
+        }
+
+        .verify-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(56, 239, 125, 0.5);
+        }
+
+        .verify-btn:active {
+            transform: translateY(0);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer-text a {
+            color: #38ef7d;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .footer-text a:hover {
+            color: #11998e;
+            text-decoration: underline;
+        }
+
+        .timer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .timer-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .timer-value {
+            font-size: 20px;
+            color: #38ef7d;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+
+        @media (max-width: 768px) {
+            .otp-box {
+                padding: 40px 30px;
+            }
+
+            .otp-header h2 {
+                font-size: 23px;
+            }
+
+            .logo {
+                font-size: 50px;
+            }
+
+            .otp-inputs input {
+                height: 55px;
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+
+            .otp-box {
+                padding: 35px 25px;
+            }
+
+            .otp-header {
+                margin-bottom: 30px;
+            }
+
+            .otp-header h2 {
+                font-size: 21px;
+            }
+
+            .logo {
+                font-size: 44px;
+            }
+
+            .otp-inputs {
+                gap: 8px;
+            }
+
+            .otp-inputs input {
+                height: 50px;
+                font-size: 20px;
+            }
+
+            .verify-btn {
+                padding: 14px;
+                font-size: 15px;
+            }
+
+            .timer-value {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="otp-container">
+        <div class="otp-box">
+            <div class="otp-header">
+                <span class="logo">🔐</span>
+                <h2>OTP Verification</h2>
+                <p>Enter the 6-digit code sent to your email</p>
+            </div>
+
+            <form method="post">
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" oninput="move(this, 0)" onkeydown="handleBackspace(this, event)"
+                        pattern="[0-9]" required>
+                    <input type="text" maxlength="1" oninput="move(this, 1)" onkeydown="handleBackspace(this, event)"
+                        pattern="[0-9]" required>
+                    <input type="text" maxlength="1" oninput="move(this, 2)" onkeydown="handleBackspace(this, event)"
+                        pattern="[0-9]" required>
+                    <input type="text" maxlength="1" oninput="move(this, 3)" onkeydown="handleBackspace(this, event)"
+                        pattern="[0-9]" required>
+                    <input type="text" maxlength="1" oninput="move(this, 4)" onkeydown="handleBackspace(this, event)"
+                        pattern="[0-9]" required>
+                    <input type="text" maxlength="1" oninput="move(this, 5)" onkeydown="handleBackspace(this, event)"
+                        pattern="[0-9]" required>
+                </div>
+
+                <input type="hidden" name="otp" id="otp">
+
+                <button type="submit" class="verify-btn" onclick="collectOTP()">Verify OTP</button>
+            </form>
+
+            <div class="timer">
+                <div class="timer-label">Code expires in</div>
+                <div class="timer-value" id="timer">5:00</div>
+            </div>
+
+            <div class="footer-text">
+                Didn't receive the code? <a href="/login">Resend</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-focus first input
+        document.querySelector('.otp-inputs input').focus();
+
+        // Move to next input
+        function move(el, index) {
+            if (el.value.length === 1) {
+                let inputs = document.querySelectorAll('.otp-inputs input');
+                if (index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            }
+        }
+
+        // Handle backspace
+        function handleBackspace(el, event) {
+            if (event.key === 'Backspace' && el.value === '') {
+                let inputs = document.querySelectorAll('.otp-inputs input');
+                let index = Array.from(inputs).indexOf(el);
+                if (index > 0) {
+                    inputs[index - 1].focus();
+                }
+            }
+        }
+
+        // Collect OTP before submission
+        function collectOTP() {
+            let inputs = document.querySelectorAll('.otp-inputs input');
+            let otp = '';
+            inputs.forEach(input => otp += input.value);
+            document.getElementById('otp').value = otp;
+        }
+
+        // 5-minute countdown timer
+        let timeLeft = 300; // 5 minutes in seconds
+        let timerElement = document.getElementById('timer');
+
+        function updateTimer() {
+            let minutes = Math.floor(timeLeft / 60);
+            let seconds = timeLeft % 60;
+            timerElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            if (timeLeft > 0) {
+                timeLeft--;
+            } else {
+                timerElement.textContent = 'Expired';
+                timerElement.style.color = '#ff6b6b';
+            }
+        }
+
+        setInterval(updateTimer, 1000);
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard | Secure Exam Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: #1a1a2e;
+            color: #fff;
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 30px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+            color: #fff;
+        }
+
+        .logout {
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Cards Grid */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .card-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            color: #fff;
+            font-size: 22px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .card a {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .card a:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 20px;
+            }
+
+            .navbar h2 {
+                font-size: 18px;
+            }
+
+            .welcome h1 {
+                font-size: 28px;
+            }
+
+            .welcome p {
+                font-size: 14px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .card {
+                padding: 25px;
+            }
+
+            .container {
+                margin: 20px auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar h2 {
+                font-size: 16px;
+            }
+
+            .logout {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+
+            .card h3 {
+                font-size: 20px;
+            }
+
+            .card-icon {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>🔐 Secure Exam Portal</h2>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="container">
+        <div class="welcome">
+            <h1>Welcome to Your Dashboard</h1>
+            <p>Access controlled and secured using authentication & authorization</p>
+        </div>
+
+        <div class="cards">
+            {% if session.role == 'Student' %}
+            <div class="card">
+                <span class="card-icon">🧪</span>
+                <h3>View Exams</h3>
+                <p>Access available examinations securely and test your knowledge.</p>
+                <a href="/exams">Open Exams</a>
+            </div>
+
+            <div class="card">
+                <span class="card-icon">📊</span>
+                <h3>View Results</h3>
+                <p>View your exam performance and detailed score analysis.</p>
+                <a href="/results">View Results</a>
+            </div>
+            {% endif %}
+
+            {% if session.role == 'Faculty' %}
+            <div class="card">
+                <span class="card-icon">📊</span>
+                <h3>Student Results</h3>
+                <p>View all students' exam performance and statistics.</p>
+                <a href="/teacher_dashboard#results">View Results</a>
+            </div>
+            {% endif %}
+
+            <div class="card">
+                <span class="card-icon">👤</span>
+                <h3>Profile</h3>
+                <p>Manage your account and security settings.</p>
+                <a href="/profile">View Profile</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

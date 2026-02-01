@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Exam Results | Secure Exam Portal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            padding: 50px 40px;
+            border-radius: 20px;
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .result-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        h2 {
+            margin-bottom: 30px;
+            font-size: 28px;
+            color: #fff;
+        }
+
+        .score-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .score {
+            font-size: 20px;
+            margin: 15px 0;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .score b {
+            color: #fff;
+            font-size: 24px;
+        }
+
+        .percentage-container {
+            margin: 30px 0;
+        }
+
+        .percentage-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .percentage {
+            font-size: 56px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4ade80 0%, #38ef7d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px rgba(74, 222, 128, 0.3);
+        }
+
+        .percentage.medium {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .percentage.low {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .message {
+            font-size: 18px;
+            margin: 20px 0;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #fff;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
+        }
+
+        a:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(79, 172, 254, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .card {
+                padding: 40px 30px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .result-icon {
+                font-size: 56px;
+            }
+
+            .percentage {
+                font-size: 48px;
+            }
+
+            .score {
+                font-size: 18px;
+            }
+
+            .score b {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 22px;
+                margin-bottom: 20px;
+            }
+
+            .result-icon {
+                font-size: 48px;
+            }
+
+            .percentage {
+                font-size: 42px;
+            }
+
+            .score {
+                font-size: 16px;
+            }
+
+            .score b {
+                font-size: 20px;
+            }
+
+            .message {
+                font-size: 16px;
+            }
+
+            a {
+                padding: 12px 28px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <span class="result-icon">📊</span>
+        <h2>Exam Results</h2>
+
+        <div class="score-container">
+            <div class="score">
+                Correct Answers: <b>{{ score }}</b> / {{ total }}
+            </div>
+        </div>
+
+        <div class="percentage-container">
+            <div class="percentage-label">Your Score</div>
+            {% set pct = percentage | round(2) %}
+            {% if pct >= 70 %}
+            <div class="percentage">{{ pct }}%</div>
+            <div class="message">🎉 Excellent Performance!</div>
+            {% elif pct >= 40 %}
+            <div class="percentage medium">{{ pct }}%</div>
+            <div class="message">👍 Good Job! Keep Improving!</div>
+            {% else %}
+            <div class="percentage low">{{ pct }}%</div>
+            <div class="message">📚 Keep Studying!</div>
+            {% endif %}
+        </div>
+
+        <a href="/dashboard">Back to Dashboard</a>
+    </div>
+
+</body>
+
+</html>
