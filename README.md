@@ -61,7 +61,7 @@ The system ensures that exams are conducted in a **tamper-proof and secure envir
 
 ### Installation
 bash
-git clone [https://github.com/your-username/secure-exam-portal.git](https://github.com/alexnikshith/Secure-University-Exam-Portal--final)
+git clone [https://github.com/alexnikshith/Secure-University-Exam-Portal--final](https://github.com/alexnikshith/Secure-University-Exam-Portal--final)
 cd secure-exam-portal
 pip install -r requirements.txt
 
